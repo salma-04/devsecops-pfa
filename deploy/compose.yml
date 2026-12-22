@@ -1,0 +1,28 @@
+services:
+  app:
+    image: ${APP_IMAGE:-devsecops-demo:local}
+    environment:
+      DATABASE_URL: postgresql://demo:${DB_PASSWORD:?definir DB_PASSWORD}@db:5432/demo
+    ports: ["127.0.0.1:${APP_PORT:-8000}:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_DB: demo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?definir DB_PASSWORD}
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "demo"]
+      interval: 5s
+      retries: 10
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+volumes:
+  data:

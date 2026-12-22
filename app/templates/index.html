@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Catalogue de démonstration</title></head>
+<body>
+  <h1>Catalogue</h1>
+  <form method="get"><input name="q" value="{{ q }}" maxlength="50"><button>Rechercher</button></form>
+  <ul>{% for name, price in products %}<li>{{ name }} : {{ price }} DH</li>{% endfor %}</ul>
+</body>
+</html>

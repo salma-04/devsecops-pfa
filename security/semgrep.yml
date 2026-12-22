@@ -1,0 +1,19 @@
+rules:
+  - id: sql-construite-par-chaine
+    languages: [python]
+    severity: ERROR
+    message: Requête SQL construite par concaténation ou f-string (injection SQL).
+    pattern-either:
+      - pattern: db.query(f"...{$X}...", ...)
+      - pattern: db.query($A + $B, ...)
+      - pattern: query(f"...{$X}...", ...)
+      - pattern: query($A + $B, ...)
+    paths:
+      include: ["**/main.py", "**/db.py"]
+  - id: jinja-safe
+    languages: [generic]
+    severity: ERROR
+    message: Le filtre safe désactive l'échappement (XSS).
+    pattern-regex: '\|\s*safe\b'
+    paths:
+      include: ["*.html"]
