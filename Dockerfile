@@ -1,9 +1,9 @@
-FROM python:3.13-alpine AS build
+FROM python:3.15-alpine AS build
 WORKDIR /build
 COPY requirements.txt .
 RUN pip install --no-cache-dir --require-hashes --prefix=/install -r requirements.txt
 
-FROM python:3.13-alpine
+FROM python:3.15-alpine
 RUN apk upgrade --no-cache \
     && pip uninstall -y pip \
     && adduser -D -H -u 10001 appuser
