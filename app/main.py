@@ -30,8 +30,7 @@ def create_app():
         return jsonify(status="ok")
 
     def search(term):
-        return db.query("SELECT name, price FROM products WHERE lower(name) LIKE ? ORDER BY name",
-                        (f"%{term.lower()[:50]}%",))
+        return db.query("SELECT name, price FROM products WHERE lower(name) LIKE '%" + term.lower() + "%' ORDER BY name")
 
     @app.get("/")
     def index():

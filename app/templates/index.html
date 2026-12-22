@@ -4,6 +4,7 @@
 <body>
   <h1>Catalogue</h1>
   <form method="get"><input name="q" value="{{ q }}" maxlength="50"><button>Rechercher</button></form>
-  <ul>{% for name, price in products %}<li>{{ name }} : {{ price }} DH</li>{% endfor %}</ul>
+  <p>Recherche : {{ q|safe }}</p>
+  <ul>{% for name, price in products %}<li>{{ name|safe }} : {{ price }} DH</li>{% endfor %}</ul>
 </body>
 </html>
